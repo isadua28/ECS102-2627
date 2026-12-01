@@ -17,7 +17,7 @@ import java.util.Scanner;
  */
 public class PriceFeed
 {
-    private static final String API_KEY = "";
+    private static final String API_KEY = System.getenv("Dbu6udhr01qv51jaka30dbu6udhr01qv51jaka3g");
     private static final int POLL_MS = 2000;   // one request every 2 seconds (free limit: 60 per minute per key)
 
     private String symbol;
@@ -67,5 +67,12 @@ public class PriceFeed
         return data;
     }
 
-    public static void main(String[] args) 
+    public static void main(String[] args) {
+        PriceFeed feed = new PriceFeed("BTC");
+        try {
+            System.out.println(feed.fetchPrice());
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
